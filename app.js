@@ -1,7 +1,7 @@
 const grid = document.querySelector('#fish-grid');
 function renderFish(filter = 'all') {
   const fish = window.FISH.filter(item => filter === 'all' || item.category === filter);
-  grid.innerHTML = fish.map((item, index) => `<article class="fish-card" style="--i:${index}"><div class="fish-photo"><img src="${item.image}" alt="${item.alt}" loading="lazy"><span class="fish-number">${item.number}</span><a class="fish-call" href="tel:9491081040" aria-label="Call about ${item.name}">↗</a></div><div class="fish-meta"><span>${item.label}</span><span>ASK FOR PRICE</span></div><h3>${item.name}</h3><p>${item.description}</p></article>`).join('');
+  grid.innerHTML = fish.map((item, index) => `<article class="fish-card" style="--i:${index}"><div class="fish-photo"><img src="${item.image}" alt="${item.alt}" loading="lazy"><span class="fish-number">${item.number}</span><a class="fish-call" href="tel:9491081040" aria-label="Call about ${item.name}">↗</a></div><div class="fish-meta"><span>${item.label}</span><span>${item.available === false ? 'CURRENTLY UNAVAILABLE' : item.price ? `₹${item.price}` : 'ASK FOR PRICE'}</span></div><h3>${item.name}</h3><p>${item.description}</p></article>`).join('');
 }
 renderFish();
 const diveStory = document.querySelector('.dive-story');
